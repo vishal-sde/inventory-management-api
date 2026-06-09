@@ -68,20 +68,17 @@ public class ProductServiceImpl implements ProductService {
         Page<Product> productPage;
 
         if (name != null && !name.isBlank()) {
-            // filter by name if provided
             productPage = productRepository.findByNameContainingIgnoreCase(name, pageable);
         } else {
-            // no filter — return all paginated
             productPage = productRepository.findAll(pageable);
         }
 
-        // convert each Product entity to ProductResponse
+
         List<ProductResponse> content = productPage.getContent()
                 .stream()
                 .map(productMapper::toResponse)
                 .toList();
 
-        // build and return PageResponse
         return PageResponse.<ProductResponse>builder()
                 .content(content)
                 .pageNumber(productPage.getNumber())

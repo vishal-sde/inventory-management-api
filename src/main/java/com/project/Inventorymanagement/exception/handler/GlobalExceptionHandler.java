@@ -40,7 +40,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleValidationErrors(
             MethodArgumentNotValidException ex) {
 
-        // collect ALL validation errors into one message
+
         String message = ex.getBindingResult()
                 .getFieldErrors()
                 .stream()
