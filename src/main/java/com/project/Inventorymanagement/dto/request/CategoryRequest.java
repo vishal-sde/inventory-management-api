@@ -9,7 +9,7 @@ import lombok.Setter;
 @Setter
 public class CategoryRequest {
 
-    @NotBlank(message = "Category name is rquired")
+    @NotBlank(message = "Category name is required")
     @Size(min = 2,max = 100,message = "Nmae must be between 2 and 100 characters")
     private String name;
 

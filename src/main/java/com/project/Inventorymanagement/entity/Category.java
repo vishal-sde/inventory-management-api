@@ -28,7 +28,7 @@ public class Category {
     @Column(nullable = false,unique = true)
     private String name;
 
-    @NotBlank
+
     @Column(length = 500)
     private String description;
 }

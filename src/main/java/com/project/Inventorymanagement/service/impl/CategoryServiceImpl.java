@@ -28,7 +28,7 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     public CategoryResponse create(CategoryRequest request){
         if(categoryRepository.existsByName(request.getName())){
-            throw new DuplicateResourceException("Category already exist.");
+            throw new DuplicateResourceException("Category with name " + request.getName() + "already exists");
         }
         Category saved = categoryRepository.save(categoryMapper.toEntity(request));
         return categoryMapper.toResponse(saved);
@@ -37,7 +37,7 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     public CategoryResponse getById(Long id){
         Category category = categoryRepository.findById(id)
-                .orElseThrow(()->new ResourceNotFoundException("Category not found!"));
+                .orElseThrow(()->new ResourceNotFoundException("Category not found!" + id));
         return categoryMapper.toResponse(category);
     }
 
@@ -74,8 +74,11 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     public CategoryResponse update(Long id, CategoryRequest request) {
         Category category = categoryRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Category not found"));
-
+                .orElseThrow(() -> new ResourceNotFoundException("Category not found" + id));
+        boolean nameChanged = !category.getName().equalsIgnoreCase(request.getName());
+        if(nameChanged && categoryRepository.existsByName(request.getName())){
+            throw new DuplicateResourceException("Category with name" + request.getName() + "already exists.");
+        }
         category.setName(request.getName());
         category.setDescription(request.getDescription());
 
@@ -84,7 +87,7 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     public void delete(Long id) {
         if (!categoryRepository.existsById(id)) {
-            throw new ResourceNotFoundException("Category not found");
+            throw new ResourceNotFoundException("Category not found" + id);
         }
         categoryRepository.deleteById(id);
     }

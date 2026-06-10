@@ -1,6 +1,6 @@
 package com.project.Inventorymanagement.dto.request;
 
-import jakarta.persistence.Column;
+
 import jakarta.validation.constraints.*;
 import lombok.Getter;
 import lombok.Setter;

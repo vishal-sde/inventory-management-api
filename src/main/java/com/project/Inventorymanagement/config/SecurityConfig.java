@@ -27,7 +27,7 @@ public class SecurityConfig {
 
     @Lazy
     private final JwtAuthenticationFilter jwtAuthFilter;
-    private final UserRepository userRepository;
+
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {

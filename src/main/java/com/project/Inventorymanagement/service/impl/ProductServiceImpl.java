@@ -96,6 +96,10 @@ public class ProductServiceImpl implements ProductService {
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Product not found with id: " + id
                 ));
+        boolean nameChanged = !product.getName().equalsIgnoreCase(request.getName());
+        if(nameChanged && productRepository.existsByName(request.getName())){
+            throw new DuplicateResourceException("Product with name" + request.getName() + "already exists");
+        }
 
         Category category = categoryRepository.findById(request.getCategoryId())
                 .orElseThrow(() -> new ResourceNotFoundException(
