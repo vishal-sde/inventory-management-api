@@ -13,6 +13,17 @@ target/
 .springBeans
 .sts4-cach
 
+#Environment varibales
+.env
+
+#Maven
+target/
+*.class
+
+
+#os
+.DS_Store
+Thumbs.db
 
 ### IntelliJ IDEA ###
 .idea

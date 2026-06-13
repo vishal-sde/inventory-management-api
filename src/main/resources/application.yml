@@ -1,27 +1,76 @@
 server:
   port: ${PORT:8080}
+  shutdown: graceful
 
 spring:
+  application:
+    name: inventory-management-api
+
   datasource:
-    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/inventorymanagement}
-    username: root
-    password: ${DB_PASSWORD}
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/inventorymanagement?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:76952915}
     driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
 
   jpa:
     hibernate:
       ddl-auto: update
-    show-sql: true
+    show-sql: false
+    open-in-view: false
     properties:
       hibernate:
-        format_sql: true
+        format_sql: false
         dialect: org.hibernate.dialect.MySQLDialect
+        jdbc:
+          batch_size: 20
+        order_inserts: true
+        order_updates: true
 
-  jackson:
-    default-property-inclusion: non_null
+  #jackson:
+    #default-property-inclusion: non_null
+    #serialization:
+      #write-dates-as-timestamps: false
+
+app:
+  admin:
+    name: System Admin
+    email: admin@gmail.com
+    password: Admin@00
+    enabled: true
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info
+  endpoint:
+    health:
+      show-details: when-authorized
+
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
 
 application:
   security:
     jwt:
-      secret-key: ${JWT_KEY}
+      secret-key: ${JWT_KEY:Q7xV2kLm8PqN4sIt6WyZ1AbSdEfGhIjKlHnOpQrStAvWxLz15112004}
       expiration: 86400000
+
+logging:
+  level:
+    root: INFO
+    com.project.Inventorymanagement: DEBUG
+    org.hibernate.SQL: WARN
